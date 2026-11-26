@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scopedrag"
+version = "0.1.0"
+description = "Local-first RAG building blocks: secret-aware chunking, scope-filtered vector search, adaptive top-k, and a cloud privacy gate."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = ["chromadb>=0.4.0"]
+
+[project.scripts]
+scopedrag = "scopedrag.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
